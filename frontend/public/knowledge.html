@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Knowledge Base - Synaptic</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#070b18;
+    --sidebar:#090f20;
+    --panel:#0f1932;
+    --panel2:#14203e;
+    --blue:#4f67ff;
+    --cyan:#38bdf8;
+    --purple:#7657ff;
+    --green:#34d399;
+    --amber:#f5b942;
+    --text:#f2f5ff;
+    --muted:#7f8baa;
+    --line:rgba(255,255,255,.08);
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html,body{
+    margin:0;
+    min-height:100%;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,sans-serif;
+}
+
+.app{
+    min-height:100vh;
+    display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:250px;
+    flex-shrink:0;
+    background:var(--sidebar);
+    border-right:1px solid var(--line);
+    padding:18px 14px;
+    display:flex;
+    flex-direction:column;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:4px 7px 28px;
+}
+
+.brand-logo{
+    width:32px;
+    height:32px;
+    border-radius:9px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    font-weight:700;
+}
+
+.brand-name{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:17px;
+    font-weight:700;
+}
+
+.brand-subtitle{
+    color:var(--muted);
+    font-size:9px;
+}
+
+.section-label{
+    color:#4e5c79;
+    font-size:10px;
+    letter-spacing:1.3px;
+    margin:15px 10px 7px;
+}
+
+.nav-item{
+    display:block;
+    padding:10px 12px;
+    margin:3px 0;
+    color:var(--muted);
+    text-decoration:none;
+    border-radius:8px;
+    font-size:13px;
+}
+
+.nav-item:hover{
+    color:white;
+    background:rgba(255,255,255,.04);
+}
+
+.nav-item.active{
+    color:#cbd5ff;
+    background:linear-gradient(90deg,rgba(79,103,255,.25),transparent);
+}
+
+.sidebar-spacer{
+    flex:1;
+}
+
+.sidebar-user{
+    border-top:1px solid var(--line);
+    padding-top:14px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.avatar{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--purple),var(--blue));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:700;
+}
+
+.user-info{
+    flex:1;
+    min-width:0;
+}
+
+.user-name{
+    font-size:11px;
+    font-weight:600;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+}
+
+.user-role{
+    color:var(--muted);
+    font-size:9px;
+}
+
+#logoutBtn{
+    color:var(--muted);
+    text-decoration:none;
+}
+
+/* MAIN */
+
+.main{
+    flex:1;
+    min-width:0;
+    overflow-y:auto;
+}
+
+.topbar{
+    height:64px;
+    padding:0 28px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.topbar-title{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:14px;
+    font-weight:700;
+}
+
+.topbar-user{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.content{
+    width:min(1050px,calc(100% - 50px));
+    margin:auto;
+    padding:42px 0 60px;
+}
+
+/* HEADER */
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:25px;
+}
+
+.page-title{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:28px;
+    margin:0 0 7px;
+}
+
+.page-description{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.ask-button{
+    border:none;
+    border-radius:8px;
+    padding:11px 17px;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    background:linear-gradient(135deg,var(--blue),#3478ff);
+}
+
+/* SEARCH */
+
+.search-wrapper{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:5px 7px 5px 15px;
+    margin-bottom:22px;
+}
+
+#knowledgeSearch{
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:white;
+    padding:11px 3px;
+}
+
+.search-button{
+    border:none;
+    border-radius:7px;
+    padding:10px 16px;
+    color:white;
+    background:#243b83;
+    cursor:pointer;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:27px;
+}
+
+.stat{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:15px;
+}
+
+.stat-number{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:21px;
+    font-weight:700;
+}
+
+.stat-label{
+    color:var(--muted);
+    font-size:9px;
+    margin-top:5px;
+}
+
+/* SECTION */
+
+.section-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:27px 0 13px;
+}
+
+.section-title{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:15px;
+    font-weight:700;
+}
+
+/* CATEGORIES */
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px;
+}
+
+.category-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:18px;
+    cursor:pointer;
+}
+
+.category-card:hover{
+    background:var(--panel2);
+    border-color:rgba(79,103,255,.4);
+}
+
+.category-title{
+    font-size:13px;
+    font-weight:600;
+}
+
+.category-count{
+    color:var(--muted);
+    font-size:10px;
+    margin-top:9px;
+}
+
+/* DOCUMENTS */
+
+.knowledge-panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:11px;
+    overflow:hidden;
+}
+
+.knowledge-item{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:15px 17px;
+    border-bottom:1px solid var(--line);
+    cursor:pointer;
+}
+
+.knowledge-item:last-child{
+    border-bottom:none;
+}
+
+.knowledge-item:hover{
+    background:rgba(255,255,255,.025);
+}
+
+.document-icon{
+    width:35px;
+    height:35px;
+    border-radius:8px;
+    background:#111e3d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--cyan);
+}
+
+.document-info{
+    flex:1;
+}
+
+.document-title{
+    font-size:12px;
+    font-weight:600;
+}
+
+.document-description{
+    color:var(--muted);
+    font-size:9px;
+    margin-top:4px;
+}
+
+.document-meta{
+    color:#56627d;
+    font-size:9px;
+    text-align:right;
+}
+
+.empty-state{
+    padding:50px 20px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+}
+
+@media(max-width:850px){
+    .sidebar{
+        display:none;
+    }
+
+    .categories,
+    .stats{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-logo">S</div>
+
+        <div>
+            <div class="brand-name">Synaptic</div>
+            <div class="brand-subtitle">AI COMPANY BRAIN</div>
+        </div>
+
+    </div>
+
+    <div class="section-label">WORKSPACE</div>
+
+    <a href="dashboard.html" class="nav-item">▦ Dashboard</a>
+
+    <a href="chat.html" class="nav-item">◈ Chat</a>
+
+    <a href="knowledge.html" class="nav-item active">▣ Knowledge</a>
+
+    <a href="tickets.html" class="nav-item">♢ Support Requests</a>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-user">
+
+        <div class="avatar" id="sidebarAvatar">S</div>
+
+        <div class="user-info">
+
+            <div class="user-name" id="sidebarUserEmail">
+                Signed in user
+            </div>
+
+            <div class="user-role">
+                Employee Workspace
+            </div>
+
+        </div>
+
+        <a href="#" id="logoutBtn">↪</a>
+
+    </div>
+
+</aside>
+
+
+<main class="main">
+
+    <div class="topbar">
+
+        <div class="topbar-title">
+            Organizational Knowledge
+        </div>
+
+        <div class="topbar-user">
+
+            <div class="avatar" id="topbarAvatar">S</div>
+
+            <span id="topbarUserEmail">
+                Signed in user
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="content">
+
+
+        <div class="page-header">
+
+            <div>
+
+                <h1 class="page-title">
+                    Company Knowledge Base
+                </h1>
+
+                <div class="page-description">
+                    Real organizational documents and knowledge available to Synaptic.
+                </div>
+
+            </div>
+
+
+            <button
+                class="ask-button"
+                onclick="window.location.href='chat.html'"
+            >
+                ✦ Ask Synaptic
+            </button>
+
+        </div>
+
+
+        <div class="search-wrapper">
+
+            <span>⌕</span>
+
+            <input
+                id="knowledgeSearch"
+                placeholder="Search your organization's documents..."
+            >
+
+            <button
+                class="search-button"
+                id="searchKnowledgeBtn"
+            >
+                Search
+            </button>
+
+        </div>
+
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <div
+                    class="stat-number"
+                    id="knowledgeDocumentCount"
+                >
+                    0
+                </div>
+
+                <div class="stat-label">
+                    KNOWLEDGE DOCUMENTS
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div
+                    class="stat-number"
+                    id="knowledgeCategoryCount"
+                >
+                    0
+                </div>
+
+                <div class="stat-label">
+                    ACTIVE CATEGORIES
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div
+                    class="stat-number"
+                    id="knowledgeAdded"
+                >
+                    0
+                </div>
+
+                <div class="stat-label">
+                    ADDED THIS MONTH
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="section-heading">
+
+            <div class="section-title">
+                Knowledge Categories
+            </div>
+
+        </div>
+
+
+        <div
+            class="categories"
+            id="categoryContainer"
+        >
+
+            <div class="empty-state">
+                No knowledge categories yet.
+            </div>
+
+        </div>
+
+
+        <div class="section-heading">
+
+            <div class="section-title">
+                Recently Added Knowledge
+            </div>
+
+        </div>
+
+
+        <div
+            class="knowledge-panel"
+            id="knowledgeList"
+        >
+
+            <div class="empty-state">
+                No organizational knowledge has been added yet.
+            </div>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+</div>
+
+
+<script type="module">
+
+import { auth, db } from "./js/firebaseConfig.js";
+
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+import {
+    doc,
+    getDoc,
+    collection,
+    query,
+    where,
+    orderBy,
+    onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+
+let allDocuments = [];
+
+let userOrgId = null;
+
+let unsubscribeDocuments = null;
+
+
+/* SAFE HTML */
+
+function escapeHTML(value){
+
+    return String(value ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+}
+
+
+/* AUTH */
+
+onAuthStateChanged(auth, async user => {
+
+    if(!user){
+
+        window.location.href =
+            "login.html";
+
+        return;
+    }
+
+
+    setUserProfile(user);
+
+
+    try{
+
+        const profileSnapshot =
+            await getDoc(
+                doc(
+                    db,
+                    "profiles",
+                    user.uid
+                )
+            );
+
+
+        if(!profileSnapshot.exists()){
+
+            showKnowledgeError(
+                "Your account profile could not be found."
+            );
+
+            return;
+        }
+
+
+        userOrgId =
+            profileSnapshot.data().org_id;
+
+
+        if(!userOrgId){
+
+            showKnowledgeError(
+                "Your account is not linked to an organization."
+            );
+
+            return;
+        }
+
+
+        startKnowledgeListener();
+
+
+        setupSearch();
+
+
+        setupLogout();
+
+
+    }catch(error){
+
+        console.error(
+            "Knowledge initialization failed:",
+            error
+        );
+
+    }
+
+});
+
+
+/* PROFILE */
+
+function setUserProfile(user){
+
+    const email =
+        user.email || "Synaptic User";
+
+
+    const initial =
+        email.charAt(0).toUpperCase();
+
+
+    [
+        "sidebarUserEmail",
+        "topbarUserEmail"
+    ]
+    .forEach(id => {
+
+        const element =
+            document.getElementById(id);
+
+        if(element){
+            element.textContent = email;
+        }
+
+    });
+
+
+    [
+        "sidebarAvatar",
+        "topbarAvatar"
+    ]
+    .forEach(id => {
+
+        const element =
+            document.getElementById(id);
+
+        if(element){
+            element.textContent = initial;
+        }
+
+    });
+
+}
+
+
+/* FIRESTORE REAL-TIME LISTENER */
+
+function startKnowledgeListener(){
+
+    if(unsubscribeDocuments){
+        unsubscribeDocuments();
+    }
+
+
+    const documentQuery =
+        query(
+
+            collection(
+                db,
+                "documents"
+            ),
+
+            where(
+                "org_id",
+                "==",
+                userOrgId
+            ),
+
+            orderBy(
+                "created_at",
+                "desc"
+            )
+
+        );
+
+
+    unsubscribeDocuments =
+        onSnapshot(
+
+            documentQuery,
+
+
+            snapshot => {
+
+                allDocuments =
+                    snapshot.docs.map(
+                        documentSnapshot => ({
+
+                            id:
+                                documentSnapshot.id,
+
+                            ...documentSnapshot.data()
+
+                        })
+                    );
+
+
+                updateStats();
+
+
+                renderCategories();
+
+
+                applySearch();
+
+            },
+
+
+            error => {
+
+                console.error(
+                    "Knowledge listener failed:",
+                    error
+                );
+
+
+                showKnowledgeError(
+                    "Unable to load organizational knowledge."
+                );
+
+            }
+
+        );
+
+}
+
+
+/* STATS */
+
+function updateStats(){
+
+    const categories =
+        new Set(
+            allDocuments.map(
+                documentData =>
+                    documentData.category ||
+                    "General"
+            )
+        );
+
+
+    const now =
+        new Date();
+
+
+    const thisMonthCount =
+        allDocuments.filter(documentData => {
+
+            if(
+                !documentData.created_at ||
+                typeof documentData.created_at.toDate !==
+                "function"
+            ){
+                return false;
+            }
+
+
+            const date =
+                documentData.created_at.toDate();
+
+
+            return (
+
+                date.getMonth() ===
+                now.getMonth()
+
+                &&
+
+                date.getFullYear() ===
+                now.getFullYear()
+
+            );
+
+        }).length;
+
+
+    document.getElementById(
+        "knowledgeDocumentCount"
+    ).textContent =
+        allDocuments.length;
+
+
+    document.getElementById(
+        "knowledgeCategoryCount"
+    ).textContent =
+        allDocuments.length
+            ? categories.size
+            : 0;
+
+
+    document.getElementById(
+        "knowledgeAdded"
+    ).textContent =
+        thisMonthCount;
+
+}
+
+
+/* CATEGORIES */
+
+function renderCategories(){
+
+    const container =
+        document.getElementById(
+            "categoryContainer"
+        );
+
+
+    if(!allDocuments.length){
+
+        container.innerHTML = `
+
+            <div class="empty-state">
+
+                No knowledge categories yet.
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    const categoryCounts = {};
+
+
+    allDocuments.forEach(documentData => {
+
+        const category =
+            documentData.category ||
+            "General";
+
+
+        categoryCounts[category] =
+            (categoryCounts[category] || 0) + 1;
+
+    });
+
+
+    container.innerHTML =
+        Object.entries(categoryCounts)
+        .map(([category,count]) => `
+
+            <div
+                class="category-card"
+                data-category="${escapeHTML(category)}"
+            >
+
+                <div class="category-title">
+
+                    ${escapeHTML(category)}
+
+                </div>
+
+
+                <div class="category-count">
+
+                    ${count}
+                    knowledge item${count === 1 ? "" : "s"}
+
+                </div>
+
+            </div>
+
+        `)
+        .join("");
+
+
+    document
+        .querySelectorAll(".category-card")
+        .forEach(card => {
+
+            card.addEventListener(
+                "click",
+                () => {
+
+                    document.getElementById(
+                        "knowledgeSearch"
+                    ).value =
+                        card.dataset.category;
+
+
+                    applySearch();
+
+                }
+            );
+
+        });
+
+}
+
+
+/* SEARCH */
+
+function setupSearch(){
+
+    const input =
+        document.getElementById(
+            "knowledgeSearch"
+        );
+
+
+    const button =
+        document.getElementById(
+            "searchKnowledgeBtn"
+        );
+
+
+    input.addEventListener(
+        "input",
+        applySearch
+    );
+
+
+    input.addEventListener(
+        "keydown",
+        event => {
+
+            if(event.key === "Enter"){
+                applySearch();
+            }
+
+        }
+    );
+
+
+    button.addEventListener(
+        "click",
+        applySearch
+    );
+
+}
+
+
+function applySearch(){
+
+    const queryText =
+        document.getElementById(
+            "knowledgeSearch"
+        )
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const filteredDocuments =
+        allDocuments.filter(
+            documentData => {
+
+                const searchableText = [
+
+                    documentData.title,
+
+                    documentData.name,
+
+                    documentData.file_name,
+
+                    documentData.category,
+
+                    documentData.description
+
+                ]
+                .filter(Boolean)
+                .join(" ")
+                .toLowerCase();
+
+
+                return (
+                    !queryText ||
+                    searchableText.includes(queryText)
+                );
+
+            }
+        );
+
+
+    renderDocuments(
+        filteredDocuments
+    );
+
+}
+
+
+/* DOCUMENTS */
+
+function renderDocuments(documents){
+
+    const container =
+        document.getElementById(
+            "knowledgeList"
+        );
+
+
+    if(!documents.length){
+
+        container.innerHTML = `
+
+            <div class="empty-state">
+
+                No organizational knowledge found.
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML =
+        documents.map(documentData => {
+
+
+            const title =
+
+                documentData.title ||
+
+                documentData.name ||
+
+                documentData.file_name ||
+
+                "Untitled Document";
+
+
+            const description =
+
+                documentData.description ||
+
+                "Organizational knowledge document";
+
+
+            const category =
+
+                documentData.category ||
+
+                "General";
+
+
+            let dateText =
+                "Recently added";
+
+
+            if(
+                documentData.created_at &&
+                typeof documentData.created_at.toDate ===
+                "function"
+            ){
+
+                dateText =
+                    documentData.created_at
+                    .toDate()
+                    .toLocaleDateString();
+
+            }
+
+
+            return `
+
+                <div
+                    class="knowledge-item"
+                    data-title="${escapeHTML(title)}"
+                >
+
+                    <div class="document-icon">
+                        ▤
+                    </div>
+
+
+                    <div class="document-info">
+
+                        <div class="document-title">
+
+                            ${escapeHTML(title)}
+
+                        </div>
+
+
+                        <div class="document-description">
+
+                            ${escapeHTML(description)}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="document-meta">
+
+                        ${escapeHTML(category)}
+
+                        <br>
+
+                        ${escapeHTML(dateText)}
+
+                    </div>
+
+                </div>
+
+            `;
+
+        })
+        .join("");
+
+
+    document
+        .querySelectorAll(".knowledge-item")
+        .forEach(item => {
+
+            item.addEventListener(
+                "click",
+                () => {
+
+                    const title =
+                        item.dataset.title;
+
+
+                    window.location.href =
+
+                        "chat.html?question=" +
+
+                        encodeURIComponent(
+
+                            "Tell me about " +
+                            title
+
+                        );
+
+                }
+            );
+
+        });
+
+}
+
+
+/* ERROR */
+
+function showKnowledgeError(message){
+
+    document.getElementById(
+        "categoryContainer"
+    ).innerHTML = `
+
+        <div class="empty-state">
+
+            ${escapeHTML(message)}
+
+        </div>
+
+    `;
+
+
+    document.getElementById(
+        "knowledgeList"
+    ).innerHTML = `
+
+        <div class="empty-state">
+
+            ${escapeHTML(message)}
+
+        </div>
+
+    `;
+
+}
+
+
+/* LOGOUT */
+
+function setupLogout(){
+
+    const logoutButton =
+        document.getElementById(
+            "logoutBtn"
+        );
+
+
+    logoutButton.addEventListener(
+        "click",
+        async event => {
+
+            event.preventDefault();
+
+
+            if(!confirm("Log out?")){
+                return;
+            }
+
+
+            if(unsubscribeDocuments){
+                unsubscribeDocuments();
+            }
+
+
+            await signOut(auth);
+
+
+            window.location.href =
+                "login.html";
+
+        }
+    );
+
+}
+
+</script>
+
+</body>
+</html>

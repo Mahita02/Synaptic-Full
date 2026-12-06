@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Synaptic - Support Ticket Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#070b18;
+    --sidebar:#0a1022;
+    --panel:#101a35;
+    --panel2:#152143;
+    --blue:#3478ff;
+    --cyan:#38bdf8;
+    --purple:#7657ff;
+    --text:#f4f7ff;
+    --muted:#7e8bad;
+    --border:rgba(255,255,255,.08);
+    --red:#ff5c72;
+    --yellow:#f5b942;
+    --green:#34d399;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+html, body {
+    margin:0;
+    min-height:100%;
+}
+
+body {
+    font-family:Inter,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+.app {
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width:245px;
+    flex-shrink:0;
+    background:
+        radial-gradient(circle at 20% 10%,rgba(52,120,255,.12),transparent 40%),
+        var(--sidebar);
+    border-right:1px solid var(--border);
+    padding:22px 16px;
+    display:flex;
+    flex-direction:column;
+}
+
+.logo {
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:35px;
+}
+
+.logo-icon {
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+}
+
+.logo-title {
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:700;
+    font-size:18px;
+}
+
+.logo-sub {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.nav-section {
+    margin-top:20px;
+    font-size:10px;
+    color:#53617e;
+    letter-spacing:1.3px;
+    padding-left:10px;
+}
+
+.nav-item {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:11px 12px;
+    margin:4px 0;
+    border-radius:8px;
+    text-decoration:none;
+    color:var(--muted);
+    font-size:14px;
+    transition:.2s;
+}
+
+.nav-item:hover {
+    background:rgba(255,255,255,.05);
+    color:white;
+}
+
+.nav-item.active {
+    background:linear-gradient(
+        90deg,
+        rgba(67,82,255,.35),
+        rgba(67,82,255,.08)
+    );
+    color:#c9d7ff;
+}
+
+.sidebar-bottom {
+    margin-top:auto;
+    border-top:1px solid var(--border);
+    padding-top:16px;
+}
+
+.profile {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.avatar {
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--purple),var(--blue));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+}
+
+.profile-name {
+    font-size:13px;
+    font-weight:600;
+}
+
+.profile-role {
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* MAIN */
+
+.main {
+    flex:1;
+    padding:26px 32px 50px;
+    overflow:auto;
+}
+
+.topbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:28px;
+}
+
+.search {
+    width:420px;
+    background:#0e1730;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:11px 15px;
+    color:white;
+    outline:none;
+}
+
+.top-actions {
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.icon-button {
+    border:none;
+    background:transparent;
+    color:var(--muted);
+    font-size:17px;
+    cursor:pointer;
+}
+
+/* HEADER */
+
+.page-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:24px;
+}
+
+.page-title {
+    font-family:"Space Grotesk",sans-serif;
+    font-size:27px;
+    margin:0;
+}
+
+.page-subtitle {
+    color:var(--muted);
+    margin-top:5px;
+    font-size:13px;
+}
+
+.header-actions {
+    display:flex;
+    gap:10px;
+}
+
+.button {
+    padding:10px 16px;
+    border-radius:7px;
+    border:1px solid var(--border);
+    cursor:pointer;
+    font-weight:600;
+}
+
+.button-secondary {
+    background:#111b36;
+    color:#b9c6e6;
+}
+
+.button-primary {
+    background:linear-gradient(135deg,#3c55ff,#2d7cff);
+    color:white;
+    border:none;
+}
+
+/* STATS */
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:22px;
+}
+
+.stat-card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:17px;
+}
+
+.stat-label {
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:8px;
+}
+
+.stat-number {
+    font-family:"Space Grotesk",sans-serif;
+    font-size:26px;
+    font-weight:700;
+}
+
+.stat-change {
+    margin-top:6px;
+    font-size:10px;
+}
+
+.red { color:var(--red); }
+.green { color:var(--green); }
+.yellow { color:var(--yellow); }
+.blue { color:var(--cyan); }
+
+/* FILTERS */
+
+.filters {
+    display:flex;
+    gap:12px;
+    align-items:center;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-bottom:none;
+    padding:14px;
+    border-radius:10px 10px 0 0;
+}
+
+.filter {
+    background:#0d1730;
+    color:#9aa8c7;
+    border:1px solid var(--border);
+    padding:8px 11px;
+    border-radius:6px;
+}
+
+/* TABLE */
+
+.ticket-table {
+    width:100%;
+    border-collapse:collapse;
+    background:var(--panel);
+    border:1px solid var(--border);
+}
+
+.ticket-table th {
+    text-align:left;
+    font-size:10px;
+    letter-spacing:.8px;
+    color:#62718f;
+    padding:13px 16px;
+}
+
+.ticket-table td {
+    padding:15px 16px;
+    border-top:1px solid var(--border);
+    font-size:12px;
+}
+
+.empty-tickets {
+    text-align:center;
+    padding:45px 20px !important;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.employee {
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.employee-avatar {
+    width:27px;
+    height:27px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--cyan),var(--blue));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:10px;
+}
+
+.employee-role {
+    color:var(--muted);
+    font-size:10px;
+}
+
+.badge {
+    padding:4px 8px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.critical {
+    background:rgba(255,92,114,.15);
+    color:var(--red);
+}
+
+.high {
+    background:rgba(245,185,66,.15);
+    color:var(--yellow);
+}
+
+.medium {
+    background:rgba(56,189,248,.15);
+    color:var(--cyan);
+}
+
+.low {
+    background:rgba(52,211,153,.15);
+    color:var(--green);
+}
+
+.open {
+    color:#75a8ff;
+}
+
+.progress {
+    color:#a68cff;
+}
+
+.closed {
+    color:#7f8da8;
+}
+
+/* BOTTOM */
+
+.bottom-grid {
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:18px;
+    margin-top:20px;
+}
+
+.insight-panel,
+.timeline-panel {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px;
+}
+
+.panel-title {
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:700;
+    margin-bottom:16px;
+}
+
+.insight {
+    padding:12px;
+    background:#0d1730;
+    border-radius:8px;
+}
+
+.insight-title {
+    font-size:12px;
+    font-weight:600;
+}
+
+.insight-text {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:4px;
+    line-height:1.5;
+}
+
+.timeline-item {
+    border-left:2px solid var(--blue);
+    padding-left:12px;
+    margin-bottom:15px;
+}
+
+.timeline-title {
+    font-size:11px;
+}
+
+.timeline-time {
+    color:var(--muted);
+    font-size:9px;
+    margin-top:3px;
+}
+
+@media(max-width:1000px) {
+    .stats {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .bottom-grid {
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:750px) {
+    .sidebar {
+        display:none;
+    }
+
+    .main {
+        padding:20px;
+    }
+
+    .stats {
+        grid-template-columns:1fr;
+    }
+
+    .search {
+        width:220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">S</div>
+
+        <div>
+            <div class="logo-title">Synaptic</div>
+            <div class="logo-sub">AI Assistant</div>
+        </div>
+    </div>
+
+    <a href="dashboard.html" class="nav-item active">
+        ▦ Dashboard
+    </a>
+
+    <a href="chat.html" class="nav-item">
+        ◈ Chat
+    </a>
+
+    <a href="knowledge.html" class="nav-item">
+        ▣ Knowledge
+    </a>
+
+    <a href="analytics.html" class="nav-item">
+        ◒ Analytics
+    </a>
+
+    <div class="nav-section">
+        ADMIN TOOLS
+    </div>
+
+    <a href="tickets.html" class="nav-item">
+        ♢ Tickets
+    </a>
+
+    <a href="users.html" class="nav-item">
+        ♙ Employees
+    </a>
+
+    <div class="sidebar-bottom">
+
+        <div class="profile">
+
+            <div class="avatar" id="sidebarAvatar">
+                S
+            </div>
+
+            <div>
+                <div class="profile-name" id="sidebarUserEmail">
+                    Signed in user
+                </div>
+
+                <div class="profile-role">
+                    Synaptic Admin
+                </div>
+            </div>
+
+            <a
+                href="#"
+                id="logoutBtn"
+                style="margin-left:auto;color:#7e8bad;text-decoration:none"
+            >
+                ↪
+            </a>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<main class="main">
+
+    <div class="topbar">
+
+        <input
+            class="search"
+            id="dashboardSearch"
+            placeholder="Search tickets..."
+        >
+
+        <div class="top-actions">
+
+            <button class="icon-button">
+                ♧
+            </button>
+
+            <button class="icon-button">
+                ◐
+            </button>
+
+            <div class="avatar" id="topbarAvatar">
+                S
+            </div>
+
+            <span
+                id="topbarUserEmail"
+                style="font-size:12px;color:#7e8bad"
+            >
+                Signed in user
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="page-header">
+
+        <div>
+
+            <h1 class="page-title">
+                Support Ticket Dashboard
+            </h1>
+
+            <div class="page-subtitle">
+                Oversee and manage employee knowledge base requests.
+            </div>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <button
+                class="button button-secondary"
+                onclick="exportReport()"
+            >
+                ⇩ Export Report
+            </button>
+
+
+            <button
+                class="button button-primary"
+                onclick="window.location.href='tickets.html'"
+            >
+                ＋ Create Ticket
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <section class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Open Tickets
+            </div>
+
+            <div class="stat-number" id="ticketCount">
+                0
+            </div>
+
+            <div class="stat-change red">
+                ↗ Needs attention
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Total Resolved
+            </div>
+
+            <div class="stat-number" id="docCount">
+                0
+            </div>
+
+            <div class="stat-change blue">
+                ◎ Resolved requests
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Pending Tickets
+            </div>
+
+            <div class="stat-number" id="knowledgeScore">
+                0
+            </div>
+
+            <div class="stat-change yellow">
+                ◷ Awaiting review
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Employees
+            </div>
+
+            <div class="stat-number" id="userCount">
+                0
+            </div>
+
+            <div class="stat-change green">
+                ● Active users
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <div class="filters">
+
+        <span style="color:#7e8bad;font-size:12px">
+            ▼ Filters
+        </span>
+
+        <select class="filter" id="categoryFilter">
+            <option value="all">Category: All</option>
+        </select>
+
+        <select class="filter" id="priorityFilter">
+
+            <option value="all">
+                Priority: All
+            </option>
+
+            <option value="critical">
+                Critical
+            </option>
+
+            <option value="high">
+                High
+            </option>
+
+            <option value="medium">
+                Medium
+            </option>
+
+            <option value="low">
+                Low
+            </option>
+
+        </select>
+
+
+        <select class="filter" id="statusFilter">
+
+            <option value="all">
+                Status: All
+            </option>
+
+            <option value="open">
+                Open
+            </option>
+
+            <option value="in_progress">
+                In Progress
+            </option>
+
+            <option value="closed">
+                Closed
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <table class="ticket-table">
+
+        <thead>
+
+            <tr>
+                <th>TICKET ID</th>
+                <th>EMPLOYEE</th>
+                <th>CATEGORY</th>
+                <th>PRIORITY</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+            </tr>
+
+        </thead>
+
+
+        <tbody id="dashboardTicketsBody">
+
+            <tr id="emptyTicketsRow">
+
+                <td
+                    colspan="6"
+                    class="empty-tickets"
+                >
+                    No support tickets yet. Tickets created by employees will appear here automatically.
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+
+    <div class="bottom-grid">
+
+
+        <div class="insight-panel">
+
+            <div class="panel-title">
+                ✦ Synaptic AI Insights
+            </div>
+
+
+            <div class="insight">
+
+                <div class="insight-title">
+                    No ticket insights yet
+                </div>
+
+                <div class="insight-text">
+                    Synaptic insights will appear when employees begin creating support requests.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-panel">
+
+            <div class="panel-title">
+                Activity Timeline
+            </div>
+
+
+            <div id="activityList">
+
+                <div class="timeline-item">
+
+                    <div class="timeline-title">
+                        No recent ticket activity.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+</div>
+
+
+<script type="module" src="js/dashboard.js"></script>
+
+
+<script>
+function exportReport() {
+    alert("Synaptic ticket report export started.");
+}
+</script>
+
+</body>
+</html>

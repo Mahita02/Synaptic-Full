@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Synaptic — AI Company Brain</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08090c;
+    --bg-2:#0f1219;
+    --violet:#8b5cf6;
+    --violet-soft:#b9a8ff;
+    --cyan:#22d3ee;
+    --ember:#fb7185;
+    --text:#f2f2f5;
+    --muted:#80838f;
+    --line:rgba(255,255,255,0.07);
+  }
+
+  html,body{height:100%;margin:0;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    overflow:hidden;
+  }
+
+  .stage{
+    position:relative;
+    height:100vh;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  canvas#net{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+  }
+
+  /* vignette so text stays legible over the network */
+  .vignette{
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 50% 46%, rgba(8,9,12,0.35) 0%, rgba(8,9,12,0.75) 46%, rgba(8,9,12,0.96) 78%);
+    pointer-events:none;
+  }
+
+  .content{
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding:24px;
+    animation:rise 0.9s cubic-bezier(.16,1,.3,1);
+  }
+
+  @keyframes rise{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72em;
+    font-weight:500;
+    letter-spacing:3px;
+    color:var(--cyan);
+    text-transform:uppercase;
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+
+  .eyebrow::before, .eyebrow::after{
+    content:"";
+    width:22px;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--cyan));
+  }
+  .eyebrow::after{
+    background:linear-gradient(90deg, var(--cyan), transparent);
+  }
+
+  .title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(3em, 9vw, 5.5em);
+    letter-spacing:-2px;
+    line-height:1;
+    margin:0 0 18px;
+    color:var(--text);
+  }
+
+  .title .syn{ color:var(--text); }
+  .title .aptic{
+    background:linear-gradient(120deg, var(--violet) 10%, var(--violet-soft) 45%, var(--cyan) 90%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .tagline{
+    font-size:1.08em;
+    color:#c7c8ce;
+    max-width:420px;
+    line-height:1.55;
+    margin-bottom:6px;
+  }
+
+  .subtag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75em;
+    color:var(--muted);
+    letter-spacing:0.3px;
+    margin-bottom:44px;
+  }
+
+  .cta{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:rgba(139,92,246,0.1);
+    border:1px solid rgba(185,168,255,0.35);
+    backdrop-filter:blur(6px);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    font-weight:500;
+    font-size:0.98em;
+    padding:14px 30px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+  }
+
+  .cta:hover{
+    background:rgba(139,92,246,0.2);
+    border-color:var(--violet-soft);
+    transform:translateY(-1px);
+  }
+
+  .cta:active{ transform:translateY(0); }
+
+  .cta svg{
+    width:15px; height:15px;
+    stroke:var(--cyan);
+    transition:transform 0.2s ease;
+  }
+  .cta:hover svg{ transform:translateX(3px); }
+
+  .footnote{
+    position:absolute;
+    bottom:26px;
+    z-index:2;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68em;
+    color:#43454e;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .content{ animation:none; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <canvas id="net"></canvas>
+    <div class="vignette"></div>
+
+    <div class="content">
+      <div class="eyebrow">Internal Knowledge Engine</div>
+      <h1 class="title"><span class="syn">Syn</span><span class="aptic">aptic</span></h1>
+      <p class="tagline">Enterprise knowledge, one search away.</p>
+      <p class="subtag">Ask · get cited answers · auto-log issues</p>
+      <button class="cta" onclick="window.location.href='login.html'">
+        Get Started
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="footnote">AI Company Brain</div>
+  </div>
+
+<script>
+// ---- Synapse network: ambient nodes + occasional fired signal ----
+const canvas = document.getElementById('net');
+const ctx = canvas.getContext('2d');
+let w, h, nodes = [];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function resize(){
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+const NODE_COUNT = Math.max(28, Math.floor((w*h) / 42000));
+const LINK_DIST = Math.min(w, h) * 0.16;
+
+for(let i=0;i<NODE_COUNT;i++){
+  nodes.push({
+    x: Math.random()*w,
+    y: Math.random()*h,
+    vx: (Math.random()-0.5)*0.15,
+    vy: (Math.random()-0.5)*0.15,
+    r: Math.random()*1.4 + 0.9
+  });
+}
+
+// build adjacency once per frame based on distance
+function neighbors(n, list){
+  const out = [];
+  for(const o of list){
+    if(o===n) continue;
+    const d = Math.hypot(n.x-o.x, n.y-o.y);
+    if(d < LINK_DIST) out.push(o);
+  }
+  return out;
+}
+
+// signal: a pulse traveling node -> node -> node
+let signal = null;
+function fireSignal(){
+  const start = nodes[Math.floor(Math.random()*nodes.length)];
+  const path = [start];
+  let current = start;
+  const hops = 3 + Math.floor(Math.random()*3);
+  for(let i=0;i<hops;i++){
+    const ns = neighbors(current, nodes);
+    if(!ns.length) break;
+    const next = ns[Math.floor(Math.random()*ns.length)];
+    path.push(next);
+    current = next;
+  }
+  signal = { path, t: 0 };
+}
+if(!reduceMotion) setInterval(fireSignal, 2600);
+
+function draw(){
+  ctx.clearRect(0,0,w,h);
+
+  // move nodes
+  for(const n of nodes){
+    if(!reduceMotion){
+      n.x += n.vx; n.y += n.vy;
+      if(n.x<0||n.x>w) n.vx*=-1;
+      if(n.y<0||n.y>h) n.vy*=-1;
+    }
+  }
+
+  // draw links
+  ctx.lineWidth = 1;
+  for(let i=0;i<nodes.length;i++){
+    for(let j=i+1;j<nodes.length;j++){
+      const a = nodes[i], b = nodes[j];
+      const d = Math.hypot(a.x-b.x, a.y-b.y);
+      if(d < LINK_DIST){
+        const alpha = (1 - d/LINK_DIST) * 0.16;
+        ctx.strokeStyle = `rgba(139,92,246,${alpha})`;
+        ctx.beginPath();
+        ctx.moveTo(a.x,a.y);
+        ctx.lineTo(b.x,b.y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // draw nodes
+  for(const n of nodes){
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.r, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(180,180,200,0.35)';
+    ctx.fill();
+  }
+
+  // draw traveling signal
+  if(signal){
+    signal.t += 0.018;
+    const segCount = signal.path.length - 1;
+    const total = signal.t * segCount;
+    const idx = Math.floor(total);
+    const frac = total - idx;
+
+    if(idx < segCount){
+      const a = signal.path[idx];
+      const b = signal.path[idx+1];
+      const px = a.x + (b.x-a.x)*frac;
+      const py = a.y + (b.y-a.y)*frac;
+
+      // glow trail
+      const grad = ctx.createRadialGradient(px,py,0,px,py,14);
+      grad.addColorStop(0, 'rgba(34,211,238,0.9)');
+      grad.addColorStop(1, 'rgba(34,211,238,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(px,py,14,0,Math.PI*2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(px,py,2.2,0,Math.PI*2);
+      ctx.fillStyle = '#e8fdff';
+      ctx.fill();
+
+      // light up the node it just left / is heading to
+      ctx.beginPath();
+      ctx.arc(a.x,a.y,3,0,Math.PI*2);
+      ctx.fillStyle = 'rgba(251,113,133,0.55)';
+      ctx.fill();
+    } else {
+      signal = null;
+    }
+  }
+
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

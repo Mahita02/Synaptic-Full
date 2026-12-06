@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Support Required - Synaptic</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#070b18;
+  --sidebar:#090f20;
+  --panel:#0f1932;
+  --panel2:#14203e;
+  --blue:#4f67ff;
+  --cyan:#38bdf8;
+  --red:#ff647c;
+  --amber:#f5b942;
+  --green:#34d399;
+  --text:#f2f5ff;
+  --muted:#7f8baa;
+  --line:rgba(255,255,255,.08);
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  height:100%;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+}
+
+.app{
+  min-height:100vh;
+  display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  width:250px;
+  flex-shrink:0;
+  background:var(--sidebar);
+  border-right:1px solid var(--line);
+  padding:18px 14px;
+  display:flex;
+  flex-direction:column;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:4px 7px 28px;
+}
+
+.brand-logo{
+  width:32px;
+  height:32px;
+  border-radius:9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  font-weight:700;
+}
+
+.brand-name{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:17px;
+  font-weight:700;
+}
+
+.brand-subtitle{
+  color:var(--muted);
+  font-size:9px;
+  margin-top:2px;
+}
+
+.section-label{
+  color:#4e5c79;
+  font-size:10px;
+  letter-spacing:1.3px;
+  margin:15px 10px 7px;
+}
+
+.nav-item{
+  display:block;
+  padding:10px 12px;
+  margin:3px 0;
+  color:var(--muted);
+  text-decoration:none;
+  border-radius:8px;
+  font-size:13px;
+}
+
+.nav-item:hover{
+  color:white;
+  background:rgba(255,255,255,.04);
+}
+
+.nav-item.active{
+  color:#cbd5ff;
+  background:linear-gradient(90deg,rgba(79,103,255,.25),transparent);
+}
+
+.sidebar-spacer{
+  flex:1;
+}
+
+.sidebar-user{
+  border-top:1px solid var(--line);
+  padding-top:14px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.avatar{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#7657ff,#3478ff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:700;
+}
+
+.user-info{
+  flex:1;
+  min-width:0;
+}
+
+.user-name{
+  font-size:11px;
+  font-weight:600;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.user-role{
+  color:var(--muted);
+  font-size:9px;
+}
+
+#logoutBtn{
+  color:var(--muted);
+  text-decoration:none;
+}
+
+/* MAIN */
+
+.main{
+  flex:1;
+  min-width:0;
+  overflow-y:auto;
+  position:relative;
+}
+
+.main::before{
+  content:"";
+  position:fixed;
+  top:-250px;
+  right:-180px;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,rgba(79,103,255,.11),transparent 68%);
+  pointer-events:none;
+}
+
+.topbar{
+  height:64px;
+  padding:0 28px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+  z-index:2;
+}
+
+.topbar-title{
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:700;
+  font-size:14px;
+}
+
+.topbar-user{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.content{
+  width:min(950px,calc(100% - 45px));
+  margin:auto;
+  padding:45px 0 60px;
+  position:relative;
+  z-index:1;
+}
+
+/* SUPPORT HERO */
+
+.support-hero{
+  text-align:center;
+  max-width:650px;
+  margin:0 auto 32px;
+}
+
+.warning-icon{
+  width:70px;
+  height:70px;
+  margin:auto;
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  color:var(--red);
+  background:rgba(255,100,124,.08);
+  border:1px solid rgba(255,100,124,.20);
+  box-shadow:0 0 40px rgba(255,100,124,.08);
+}
+
+.support-hero h1{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:29px;
+  margin:17px 0 8px;
+}
+
+.support-hero p{
+  margin:0 auto;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  max-width:550px;
+}
+
+.status-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin-top:15px;
+  padding:6px 11px;
+  border-radius:20px;
+  color:var(--amber);
+  background:rgba(245,185,66,.08);
+  border:1px solid rgba(245,185,66,.18);
+  font-size:10px;
+}
+
+/* GAP CARD */
+
+.gap-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.025),transparent),var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+  margin-bottom:18px;
+}
+
+.gap-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:17px 20px;
+  border-bottom:1px solid var(--line);
+}
+
+.gap-title{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:14px;
+  font-weight:700;
+}
+
+.gap-id{
+  font-size:9px;
+  color:#5f6d8a;
+}
+
+.gap-body{
+  padding:20px;
+}
+
+.question-label{
+  font-size:9px;
+  color:#596681;
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+
+.question-box{
+  background:#0b142a;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:13px 15px;
+  color:#cbd5eb;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.reason-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:11px;
+  margin-top:16px;
+}
+
+.reason{
+  background:#0b142a;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:13px;
+}
+
+.reason-label{
+  color:#5c6985;
+  font-size:9px;
+  margin-bottom:6px;
+}
+
+.reason-value{
+  font-size:11px;
+  color:#cbd5eb;
+}
+
+/* FORM */
+
+.ticket-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:21px;
+  margin-bottom:20px;
+}
+
+.ticket-card h2{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:16px;
+  margin:0 0 5px;
+}
+
+.ticket-card p{
+  color:var(--muted);
+  font-size:10px;
+  margin:0 0 17px;
+}
+
+.form-row{
+  display:flex;
+  gap:10px;
+}
+
+#ticketTitle{
+  flex:1;
+  min-width:0;
+  background:#0b142a;
+  color:white;
+  border:1px solid var(--line);
+  outline:none;
+  border-radius:8px;
+  padding:12px 14px;
+  font-family:Inter,sans-serif;
+}
+
+#ticketTitle:focus{
+  border-color:rgba(79,103,255,.6);
+}
+
+#createTicketBtn{
+  border:0;
+  border-radius:8px;
+  padding:0 20px;
+  background:linear-gradient(135deg,#4f67ff,#3478ff);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+
+#createTicketBtn:hover{
+  opacity:.93;
+}
+
+/* STATS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:11px;
+  margin-bottom:20px;
+}
+
+.stat{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:14px;
+}
+
+.stat-number{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:20px;
+  font-weight:700;
+}
+
+.stat-label{
+  color:var(--muted);
+  font-size:9px;
+  margin-top:4px;
+}
+
+.red{color:var(--red)}
+.amber{color:var(--amber)}
+.green{color:var(--green)}
+.blue{color:var(--cyan)}
+
+/* TICKETS */
+
+.ticket-list-title{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:14px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+#ticketsContainer{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:11px;
+  overflow:hidden;
+}
+
+.activity-item{
+  padding:14px 17px;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+}
+
+.activity-item:last-child{
+  border-bottom:0;
+}
+
+.status-badge{
+  display:inline-block;
+  margin-left:10px;
+  padding:4px 8px;
+  border-radius:20px;
+  font-size:8px;
+}
+
+.status-badge.open{
+  background:rgba(255,100,124,.1);
+  color:var(--red);
+}
+
+.status-badge.in_progress{
+  background:rgba(245,185,66,.1);
+  color:var(--amber);
+}
+
+.status-badge.closed{
+  background:rgba(52,211,153,.1);
+  color:var(--green);
+}
+
+.back-button{
+  display:inline-block;
+  margin-top:20px;
+  color:#7182ac;
+  font-size:11px;
+  text-decoration:none;
+}
+
+.back-button:hover{
+  color:white;
+}
+
+@media(max-width:800px){
+  .sidebar{
+    display:none;
+  }
+
+  .stats,
+  .reason-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:550px){
+  .stats,
+  .reason-grid{
+    grid-template-columns:1fr;
+  }
+
+  .form-row{
+    flex-direction:column;
+  }
+
+  #createTicketBtn{
+    padding:12px;
+  }
+  
+  /* TICKET DETAILS MODAL */
+
+.ticket-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:999;
+  background:rgba(2,6,18,.82);
+  backdrop-filter:blur(6px);
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+
+.ticket-modal.show{
+  display:flex;
+}
+
+.ticket-detail-card{
+  width:min(700px,100%);
+  max-height:85vh;
+  overflow-y:auto;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  box-shadow:0 25px 80px rgba(0,0,0,.45);
+}
+
+.ticket-detail-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 21px;
+  border-bottom:1px solid var(--line);
+}
+
+.ticket-detail-header h2{
+  margin:0;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:17px;
+}
+
+.close-ticket-modal{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:22px;
+  cursor:pointer;
+}
+
+.ticket-detail-body{
+  padding:21px;
+}
+
+.detail-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:11px;
+  margin-bottom:18px;
+}
+
+.detail-box{
+  background:#0b142a;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:12px;
+}
+
+.detail-label{
+  color:#596681;
+  font-size:9px;
+  letter-spacing:.8px;
+  margin-bottom:6px;
+}
+
+.detail-value{
+  font-size:11px;
+  color:#d6def1;
+  word-break:break-word;
+}
+
+.detail-section{
+  margin-top:17px;
+}
+
+.detail-section-title{
+  color:#66738f;
+  font-size:9px;
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+
+.detail-content{
+  background:#0b142a;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:13px 15px;
+  font-size:12px;
+  line-height:1.6;
+  color:#cbd5eb;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+
+.ticket-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:20px;
+}
+
+.ticket-actions button{
+  border:0;
+  border-radius:7px;
+  padding:9px 13px;
+  cursor:pointer;
+  color:white;
+  font-family:Inter,sans-serif;
+  font-size:10px;
+  font-weight:600;
+}
+
+.action-open{
+  background:#b84b60;
+}
+
+.action-progress{
+  background:#a97a26;
+}
+
+.action-resolved{
+  background:#238c6d;
+}
+
+.action-delete{
+  margin-left:auto;
+  background:#632d3b;
+}
+
+@media(max-width:600px){
+  .detail-grid{
+    grid-template-columns:1fr;
+  }
+
+  .action-delete{
+    margin-left:0;
+  }
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+
+  <div class="brand">
+    <div class="brand-logo">S</div>
+
+    <div>
+      <div class="brand-name">Synaptic</div>
+      <div class="brand-subtitle">AI COMPANY BRAIN</div>
+    </div>
+  </div>
+
+  <div class="section-label">WORKSPACE</div>
+
+  <a href="dashboard.html" class="nav-item">▦ Dashboard</a>
+  <a href="chat.html" class="nav-item">◈ Chat</a>
+  <a href="knowledge.html" class="nav-item">▣ Knowledge</a>
+  <a href="tickets.html" class="nav-item active">♢ Support Request</a>
+
+  <div class="sidebar-spacer"></div>
+
+  <div class="sidebar-user">
+
+    <div class="avatar" id="sidebarAvatar">S</div>
+
+    <div class="user-info">
+      <div class="user-name" id="sidebarUserEmail">
+        Signed in user
+      </div>
+
+      <div class="user-role">
+        Synaptic Account
+      </div>
+    </div>
+
+    <a href="#" id="logoutBtn">↪</a>
+
+  </div>
+
+</aside>
+
+
+<main class="main">
+
+  <div class="topbar">
+
+    <div class="topbar-title">
+      Knowledge Gap Resolution
+    </div>
+
+    <div class="topbar-user">
+
+      <div class="avatar" id="topbarAvatar">S</div>
+
+      <span id="topbarUserEmail">
+        Signed in user
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <div class="content">
+
+
+    <section class="support-hero">
+
+      <div class="warning-icon">
+        !
+      </div>
+
+      <h1>Support Required</h1>
+
+      <p>
+        Synaptic could not confidently answer your question using the
+        organization's existing knowledge. Create a support request so
+        the missing information can be reviewed and added to the company brain.
+      </p>
+
+      <div class="status-chip">
+        ◉ KNOWLEDGE GAP DETECTED
+      </div>
+
+    </section>
+
+
+    <section class="gap-card">
+
+      <div class="gap-header">
+
+        <div class="gap-title">
+          Detected Knowledge Gap
+        </div>
+
+        <div class="gap-id">
+          SYNAPTIC AI ANALYSIS
+        </div>
+
+      </div>
+
+
+      <div class="gap-body">
+
+        <div class="question-label">
+          EMPLOYEE QUESTION
+        </div>
+
+        <div class="question-box" id="detectedQuestion">
+          Synaptic was unable to locate sufficient verified organizational
+          knowledge to answer the employee's request.
+        </div>
+
+
+        <div class="reason-grid">
+
+          <div class="reason">
+
+            <div class="reason-label">
+              CONFIDENCE
+            </div>
+
+            <div class="reason-value red">
+              Low confidence
+            </div>
+
+          </div>
+
+
+          <div class="reason">
+
+            <div class="reason-label">
+              KNOWLEDGE COVERAGE
+            </div>
+
+            <div class="reason-value amber">
+              Missing information
+            </div>
+
+          </div>
+
+
+          <div class="reason">
+
+            <div class="reason-label">
+              RECOMMENDED ACTION
+            </div>
+
+            <div class="reason-value blue">
+              Human review required
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="ticket-card">
+
+      <h2>Create Support Request</h2>
+
+      <p>
+        Describe the missing knowledge or issue. The request will be added
+        to the organization's ticket workflow.
+      </p>
+
+
+      <div class="form-row">
+
+        <input
+          type="text"
+          id="ticketTitle"
+          placeholder="Describe the missing information or support request..."
+        >
+
+        <button id="createTicketBtn">
+          Create Ticket
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <section class="stats">
+
+      <div class="stat">
+        <div class="stat-number red" id="openTicketCount">—</div>
+        <div class="stat-label">OPEN REQUESTS</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-number amber" id="progressTicketCount">—</div>
+        <div class="stat-label">IN PROGRESS</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-number green" id="closedTicketCount">—</div>
+        <div class="stat-label">RESOLVED</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-number blue" id="totalTicketCount">—</div>
+        <div class="stat-label">TOTAL REQUESTS</div>
+      </div>
+
+    </section>
+
+
+    <div class="ticket-list-title">
+      Your Support Requests
+    </div>
+
+
+    <div id="ticketsContainer">
+
+      <div class="activity-item">
+        Loading support requests...
+      </div>
+
+    </div>
+
+
+    <a href="chat.html" class="back-button">
+      ← Return to Synaptic AI Assistant
+    </a>
+
+
+  </div>
+
+</main>
+
+</div>
+
+
+<script type="module" src="js/tickets.js"></script>
+
+<script>
+/*
+If chat.html redirects here using:
+
+tickets.html?question=YOUR_QUESTION
+
+we automatically show the unanswered question
+and pre-fill the support ticket input.
+*/
+
+const params =
+  new URLSearchParams(window.location.search);
+
+const question =
+  params.get("question");
+
+
+if(question){
+
+  document.getElementById(
+    "detectedQuestion"
+  ).textContent = question;
+
+
+  document.getElementById(
+    "ticketTitle"
+  ).value = question;
+
+}
+</script>
+<div
+  class="ticket-modal"
+  id="ticketDetailPanel"
+>
+
+  <div class="ticket-detail-card">
+
+    <div class="ticket-detail-header">
+
+      <h2>
+        Support Request Details
+      </h2>
+
+      <button
+        class="close-ticket-modal"
+        id="closeTicketModal"
+      >
+        ×
+      </button>
+
+    </div>
+
+
+    <div class="ticket-detail-body">
+
+
+      <div class="detail-grid">
+
+        <div class="detail-box">
+
+          <div class="detail-label">
+            TICKET ID
+          </div>
+
+          <div
+            class="detail-value"
+            id="ticketDetailId"
+          >
+            —
+          </div>
+
+        </div>
+
+
+        <div class="detail-box">
+
+          <div class="detail-label">
+            STATUS
+          </div>
+
+          <div
+            class="detail-value"
+            id="ticketDetailStatus"
+          >
+            —
+          </div>
+
+        </div>
+
+
+        <div class="detail-box">
+
+          <div class="detail-label">
+            PRIORITY
+          </div>
+
+          <div
+            class="detail-value"
+            id="ticketDetailPriority"
+          >
+            —
+          </div>
+
+        </div>
+
+
+        <div class="detail-box">
+
+          <div class="detail-label">
+            EMPLOYEE
+          </div>
+
+          <div
+            class="detail-value"
+            id="ticketDetailEmployee"
+          >
+            —
+          </div>
+
+        </div>
+
+
+        <div class="detail-box">
+
+          <div class="detail-label">
+            CATEGORY
+          </div>
+
+          <div
+            class="detail-value"
+            id="ticketDetailCategory"
+          >
+            —
+          </div>
+
+        </div>
+
+
+        <div class="detail-box">
+
+          <div class="detail-label">
+            REQUEST TITLE
+          </div>
+
+          <div
+            class="detail-value"
+            id="ticketDetailTitle"
+          >
+            —
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="detail-section">
+
+        <div class="detail-section-title">
+          EMPLOYEE QUESTION
+        </div>
+
+        <div
+          class="detail-content"
+          id="ticketDetailQuestion"
+        >
+          —
+        </div>
+
+      </div>
+
+
+      <div class="detail-section">
+
+        <div class="detail-section-title">
+          SYNAPTIC RAG RESPONSE
+        </div>
+
+        <div
+          class="detail-content"
+          id="ticketDetailAnswer"
+        >
+          —
+        </div>
+
+      </div>
+
+
+      <div class="detail-section">
+
+        <div class="detail-section-title">
+          SOURCES RETURNED BY RAG
+        </div>
+
+        <div
+          class="detail-content"
+          id="ticketDetailSources"
+        >
+          —
+        </div>
+
+      </div>
+
+
+      <div class="ticket-actions">
+
+        <button
+          class="action-open"
+          onclick="updateSelectedTicketStatus('open')"
+        >
+          Mark Open
+        </button>
+
+
+        <button
+          class="action-progress"
+          onclick="updateSelectedTicketStatus('in_progress')"
+        >
+          Mark In Progress
+        </button>
+
+
+        <button
+          class="action-resolved"
+          onclick="updateSelectedTicketStatus('closed')"
+        >
+          Mark Resolved
+        </button>
+
+
+        <button
+          class="action-delete"
+          onclick="deleteSelectedTicket()"
+        >
+          Delete Ticket
+        </button>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

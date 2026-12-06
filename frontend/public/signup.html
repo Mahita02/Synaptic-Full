@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up - AI Company Brain</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="lamp-login-wrapper">
+    <div class="lamp-hint-text">Pull the string to toggle signup</div>
+
+    <div class="lamp-side">
+      <div class="lamp-cord"></div>
+      <div class="lamp-shade"></div>
+      <div class="lamp-bulb-glow" id="bulbGlow"></div>
+      <div class="light-cone" id="lightCone"></div>
+      <div class="pull-string" id="pullString" onclick="toggleLamp()"></div>
+    </div>
+
+    <div id="loginForm" class="lamp-login-card">
+      <h2>Create Account</h2>
+      <input type="email" id="email" placeholder="Email address" />
+
+      <div class="password-field">
+        <input type="password" id="password" placeholder="Password" />
+        <span class="toggle-eye" onclick="togglePasswordVisibility('password')">👁</span>
+      </div>
+
+      <div class="password-field">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" />
+        <span class="toggle-eye" onclick="togglePasswordVisibility('confirmPassword')">👁</span>
+      </div>
+
+      <div id="signupStatus" style="color: #00ffcc; font-size: 0.9em; margin-bottom: 10px; text-align: center;"></div>
+
+      <button type="button" onclick="handleSignup()">Sign Up</button>
+
+      <div class="divider"><span>or</span></div>
+
+      <button class="google-btn" onclick="handleGoogleLogin()">
+        Continue with Google
+      </button>
+
+      <p class="signup-link">Already have an account? <a href="login.html">Login</a></p>
+    </div>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+  <div id="customToast" class="toast-hidden"></div>
+</body>
+</html>
